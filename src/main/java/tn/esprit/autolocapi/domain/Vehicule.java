@@ -1,6 +1,7 @@
 package tn.esprit.autolocapi.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -46,6 +47,7 @@ public class Vehicule {
     // Vehicule -> Agence : ManyToOne
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "agence_id", referencedColumnName = "idAgence", nullable = false)
+    @JsonIgnoreProperties("vehicules")
     private Agence agence;
 
     // Vehicule -> Maintenances : OneToMany

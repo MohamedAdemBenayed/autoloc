@@ -1,6 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -37,13 +37,13 @@ public class Agence {
     // Agence -> Employes : OneToMany
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY,
             cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JsonIgnore
+    @JsonIgnoreProperties("agence")
     private List<Employe> employes = new ArrayList<>();
 
     // Agence -> Vehicules : OneToMany
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY,
-            cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JsonIgnore
+            cascade = CascadeType.ALL)
+    @JsonIgnoreProperties("agence")
     private List<Vehicule> vehicules = new ArrayList<>();
 
     // Méthodes utilitaires
