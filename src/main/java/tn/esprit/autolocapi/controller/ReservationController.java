@@ -1,10 +1,12 @@
 package tn.esprit.autolocapi.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Reservation;
 import tn.esprit.autolocapi.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -37,5 +39,19 @@ public class ReservationController {
     @DeleteMapping("/{id}")
     public void supprimerReservationById(@PathVariable Long id) {
         reservationService.supprimerReservationById(id);
+    }
+
+    // Partie V - Scénario 14 (format date : yyyy-MM-dd)
+    @GetMapping("/recherche/debut-apres")
+    public List<Reservation> getReservationsDebutApres(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsDebutApres(date);
+    }
+
+    // Partie V - Scénario 15 (format date : yyyy-MM-dd)
+    @GetMapping("/recherche/fin-avant")
+    public List<Reservation> getReservationsFinAvant(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsFinAvant(date);
     }
 }

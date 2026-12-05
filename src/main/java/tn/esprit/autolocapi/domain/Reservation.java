@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -43,5 +44,6 @@ public class Reservation {
     // Reservation -> Contrat : OneToOne (côté inverse)
     @OneToOne(mappedBy = "reservation", fetch = FetchType.LAZY,
             cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnoreProperties("reservation")
     private Contrat contrat;
 }

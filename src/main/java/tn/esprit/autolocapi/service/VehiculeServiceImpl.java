@@ -2,11 +2,14 @@ package tn.esprit.autolocapi.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autolocapi.domain.Equipement;
+import tn.esprit.autolocapi.domain.StatutVehicule;
 import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.repository.EquipementRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -62,5 +65,70 @@ public class VehiculeServiceImpl implements IVehiculeService {
             return vehiculeRepository.save(vehicule);
         }
         return null;
+    }
+
+    // ===== Partie I : Recherches simples =====
+    @Override
+    public List<Vehicule> getVehiculesByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    // ===== Partie II : Recherches partielles =====
+    @Override
+    public List<Vehicule> getVehiculesByMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContaining(chaine);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByModeleCommencantPar(String prefixe) {
+        return vehiculeRepository.findByModeleStartingWith(prefixe);
+    }
+
+    // ===== Partie III : Comparaisons numériques =====
+    @Override
+    public List<Vehicule> getVehiculesTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesTarifSuperieurOuEgalA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    // ===== Partie IV : Combinaison de plusieurs critères =====
+    @Override
+    public List<Vehicule> getVehiculesByMarqueEtStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorieOuCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2) {
+        return vehiculeRepository.findByCategorieOrCategorie(categorie1, categorie2);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByMarqueEtTarifInferieurA(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    // ===== Partie VI : Tri des résultats =====
+    @Override
+    public List<Vehicule> getVehiculesDisponiblesTriesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesTriesParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 }

@@ -52,4 +52,16 @@ public class AgenceServiceImpl implements IAgenceService {
         }
         return agenceRepository.save(agence);
     }
+
+    // Partie I - Scénario 4 : agences situées dans une ville donnée
+    @Override
+    public List<Agence> getAgencesByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    // Partie II - Scénario 7 : agences dont le nom se termine par une chaîne
+    @Override
+    public List<Agence> getAgencesByNomSeTerminantPar(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
+    }
 }

@@ -11,4 +11,10 @@ public interface IAgenceService {
     List<Agence> getAllAgences();
     void supprimerAgenceById(Long id);
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+
+    // Partie I - Scénario 4
+    List<Agence> getAgencesByVille(String ville);
+
+    // Partie II - Scénario 7
+    List<Agence> getAgencesByNomSeTerminantPar(String suffixe);
 }

@@ -4,6 +4,15 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autolocapi.domain.Reservation;
 
+import java.time.LocalDate;
+import java.util.List;
+
 @Repository
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
+
+    // Partie V - Scénario 14 : réservations dont la date de début est postérieure à une date
+    List<Reservation> findByDateDebutAfter(LocalDate date);
+
+    // Partie V - Scénario 15 : réservations dont la date de fin est antérieure à une date
+    List<Reservation> findByDateFinBefore(LocalDate date);
 }
