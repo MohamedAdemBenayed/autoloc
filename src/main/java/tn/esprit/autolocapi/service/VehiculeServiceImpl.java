@@ -131,4 +131,9 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public List<Vehicule> getVehiculesTriesParTarifDecroissant() {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
 }

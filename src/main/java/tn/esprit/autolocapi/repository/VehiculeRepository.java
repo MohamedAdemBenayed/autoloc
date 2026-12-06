@@ -1,6 +1,8 @@
 package tn.esprit.autolocapi.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autolocapi.domain.StatutVehicule;
@@ -52,4 +54,7 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 18 : tous les véhicules triés par tarif décroissant
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

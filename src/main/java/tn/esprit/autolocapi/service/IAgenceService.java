@@ -17,4 +17,7 @@ public interface IAgenceService {
 
     // Partie II - Scénario 7
     List<Agence> getAgencesByNomSeTerminantPar(String suffixe);
+
+    // ===== Atelier JPQL =====
+    List<Object[]> countVehiculesByAgence();
 }

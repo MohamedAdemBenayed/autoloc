@@ -1,6 +1,8 @@
 package tn.esprit.autolocapi.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autolocapi.domain.Reservation;
 
@@ -15,4 +17,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     // Partie V - Scénario 15 : réservations dont la date de fin est antérieure à une date
     List<Reservation> findByDateFinBefore(LocalDate date);
+
+    @Query("SELECT r FROM Reservation r WHERE r.client.idClient = :idClient")
+    List<Reservation> getReservationsByClient(@Param("idClient") Long idClient);
 }

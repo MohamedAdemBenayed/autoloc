@@ -119,4 +119,9 @@ public class VehiculeController {
     public List<Vehicule> getVehiculesTriesParTarifDecroissant() {
         return vehiculeService.getVehiculesTriesParTarifDecroissant();
     }
+
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
 }

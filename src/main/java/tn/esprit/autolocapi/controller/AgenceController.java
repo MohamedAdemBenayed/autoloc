@@ -55,4 +55,9 @@ public class AgenceController {
     public List<Agence> getAgencesByNomSeTerminantPar(@RequestParam String suffixe) {
         return agenceService.getAgencesByNomSeTerminantPar(suffixe);
     }
+
+    @GetMapping("/count-vehicules")
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
+    }
 }

@@ -15,4 +15,7 @@ public interface IReservationService {
     // Partie V - Scénarios 14 et 15
     List<Reservation> getReservationsDebutApres(LocalDate date);
     List<Reservation> getReservationsFinAvant(LocalDate date);
+
+    // ===== Atelier JPQL =====
+    List<Reservation> getReservationsByClient(Long idClient);
 }

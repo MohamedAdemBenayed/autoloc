@@ -38,4 +38,7 @@ public interface IVehiculeService {
     // Partie VI
     List<Vehicule> getVehiculesDisponiblesTriesParTarifCroissant();
     List<Vehicule> getVehiculesTriesParTarifDecroissant();
+
+    // ===== Atelier JPQL =====
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 }
