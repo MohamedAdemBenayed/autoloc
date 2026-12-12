@@ -4,13 +4,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Reservation;
+import tn.esprit.autolocapi.dto.ReservationResponseDto;
 import tn.esprit.autolocapi.service.IReservationService;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/reservations")
+@RequestMapping("/api/reservations")
 @RequiredArgsConstructor
 public class ReservationController {
 
@@ -31,9 +32,10 @@ public class ReservationController {
         return reservationService.getReservationById(id);
     }
 
+    // Activité DTO - Scénario 2
     @GetMapping
-    public List<Reservation> getAllReservations() {
-        return reservationService.getAllReservations();
+    public List<ReservationResponseDto> getAllReservations() {
+        return reservationService.getAllReservationsDto();
     }
 
     @DeleteMapping("/{id}")
@@ -55,8 +57,9 @@ public class ReservationController {
         return reservationService.getReservationsFinAvant(date);
     }
 
+    // Activité DTO - Scénario 2
     @GetMapping("/client/{idClient}")
-    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
-        return reservationService.getReservationsByClient(idClient);
+    public List<ReservationResponseDto> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsDtoByClient(idClient);
     }
 }

@@ -1,6 +1,7 @@
 package tn.esprit.autolocapi.service;
 
 import tn.esprit.autolocapi.domain.Reservation;
+import tn.esprit.autolocapi.dto.ReservationResponseDto;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -18,4 +19,8 @@ public interface IReservationService {
 
     // ===== Atelier JPQL =====
     List<Reservation> getReservationsByClient(Long idClient);
+
+    // ===== Activité DTO - Scénario 2 =====
+    List<ReservationResponseDto> getAllReservationsDto();
+    List<ReservationResponseDto> getReservationsDtoByClient(Long idClient);
 }
