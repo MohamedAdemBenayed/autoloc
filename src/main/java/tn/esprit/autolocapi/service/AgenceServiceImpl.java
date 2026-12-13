@@ -1,6 +1,8 @@
 package tn.esprit.autolocapi.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autolocapi.domain.Agence;
@@ -8,11 +10,16 @@ import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.repository.AgenceRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
+
+    private static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     private final AgenceRepository agenceRepository;
     private final VehiculeRepository vehiculeRepository;
@@ -68,5 +75,13 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public List<Object[]> countVehiculesByAgence() {
         return agenceRepository.countVehiculesByAgence();
+    }
+
+    // Scheduler 2
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences() {
+        List<Agence> agences = agenceRepository.findAll();
+        log.info("[Suivi agences] Nombre total d'agences : {} | Date : {}",
+                agences.size(), LocalDateTime.now().format(FORMAT_DATE));
     }
 }
