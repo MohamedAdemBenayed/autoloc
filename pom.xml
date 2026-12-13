@@ -57,6 +57,12 @@
             <version>2.3.0</version>
         </dependency>
 
+        <!-- AOP (aspects : @Before, @After, @Around, @AfterThrowing) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
         <!-- Validation (@NotBlank, @Email, @Valid) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
